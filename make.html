@@ -13,8 +13,9 @@
 
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/style.css?v=make-dark-3">
+  <link rel="stylesheet" href="css/make-directory.css">
 </head>
-<body class="project-index-page make-index">
+<body class="project-index-page make-index make-directory-page">
 
   <header class="site-header">
     <div class="header-inner">
@@ -29,187 +30,148 @@
     </div>
   </header>
 
-  <main>
-    <section class="collection-hero collection-hero--make">
-      <p class="collection-hero__index">01 / Make</p>
-      <h1>Through materials and machines, <span class="collection-hero__nowrap">I explore new forms of interaction</span></h1>
-      <p>I explore how materials and technologies shape bodily experience, emotion, and relationships.</p>
-    </section>
+  <main class="make-directory">
+    <aside class="make-directory__sidebar">
+      <h1 class="make-directory__title">Make</h1>
+      <nav aria-label="Project directory">
+        <ul>
+          <li><a href="#tactone">Tactone</a></li>
+          <li><a href="#synaptic">Synaptic</a></li>
+          <li><a href="#composing-audiovisual-space">Kintsugi</a></li>
+          <li><a href="#project-placeholder">A Darkness Ever So Soft</a></li>
+          <li><a href="#quadruped">RoRo</a></li>
+          <li><a href="#tether">Tether</a></li>
+          <li><a href="#choreographic-response">Movement Lab Student Artist in Residence</a></li>
+          <li><a href="#light-magic">How to Make the Air Obey – Light Program</a></li>
+          <li><a href="#even-when-you-stand-still">Even When You Stand Still</a></li>
+          <li><a href="#lighting-experiments">Lighting Design Experiments</a></li>
+          <li><a href="#duck-pcb">The Duck: Custom PCB Design &amp; Fabrication</a></li>
+        </ul>
+      </nav>
+    </aside>
 
-    <section class="projects projects--collection" aria-label="Physical computing and embodied work">
-      <div class="project-grid">
-        <a href="projects/tactone.html" class="project-card">
-          <div class="project-visual">
-            <img src="assets/images/tactone/cover.png" alt="Two views of hands interacting with the Tactone ceramic instrument under violet stage lighting" loading="lazy">
+    <div class="make-directory__projects">
+      <article class="make-directory__project" id="tactone" aria-labelledby="tactone-title">
+        <a class="make-directory__project-link" href="projects/tactone.html" aria-labelledby="tactone-title">
+          <div class="make-directory__info">
+            <h2 id="tactone-title">Tactone</h2>
+            <p class="make-directory__meta">2025–2026 · Interactive instrument</p>
+            <p class="make-directory__description">A touch-responsive ceramic instrument that explores how the shape of a vessel and the placement of its contacts change the way it is played.</p>
           </div>
-          <div class="project-info">
-            <h2>Tactone</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Year</span><span class="card-meta-value">2025–2026</span></span>
-            </div>
-            <p>A touch-responsive ceramic instrument exploring how three-dimensional form and spatially arranged contacts shape musical interaction.</p>
-            <ul class="tag-list">
-              <li>Ceramic Fabrication</li><li>ESP32</li><li>Sound Synthesis</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/tactone/cover.png" alt="Hands playing the Tactone ceramic instrument" fetchpriority="high" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/tether.html" class="project-card">
-          <div class="project-visual">
-            <img src="assets/images/tether/cover.jpg" alt="Tether" loading="lazy">
+      <article class="make-directory__project" id="synaptic" aria-labelledby="synaptic-title">
+        <a class="make-directory__project-link" href="projects/synaptic.html" aria-labelledby="synaptic-title">
+          <div class="make-directory__info">
+            <h2 id="synaptic-title">Synaptic</h2>
+            <p class="make-directory__meta">2025 · Light installation</p>
+            <p class="make-directory__description">Light, depth, and transparent layers become a physical language for neural connectivity.</p>
           </div>
-          <div class="project-info">
-            <h2>Tether</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Role</span><span class="card-meta-value">Full stack Creative Technologist &amp; Interaction Designer</span></span>
-              <span><span class="card-meta-label">Year</span><span class="card-meta-value">2025</span></span>
-            </div>
-            <p>Tether explores how a loved one’s remote input can become a bodily encounter through a neck-worn robotic mechanism.</p>
-            <ul class="tag-list">
-              <li>Raspberry Pi</li><li>Servo Motors</li><li>Wood Fabrication</li><li>Custom Software</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/synaptic/cover.jpg" alt="Layered light installation from Synaptic" loading="lazy" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/creative-destruction.html" class="project-card">
-          <div class="project-visual">
-            <img src="assets/images/creative-destruction/cover.png" alt="Movement Lab Student Artist in Residence" loading="lazy">
+      <article class="make-directory__project" id="composing-audiovisual-space" aria-labelledby="audiovisual-title">
+        <a class="make-directory__project-link" href="projects/audiovisual.html" aria-labelledby="audiovisual-title">
+          <div class="make-directory__info">
+            <h2 id="audiovisual-title">Kintsugi</h2>
+            <p class="make-directory__meta">2025 · Live audiovisual performance</p>
+            <p class="make-directory__description">Layered projections created in TouchDesigner trace the tension between meditative calm and inner struggle in a live piano performance.</p>
           </div>
-          <div class="project-info">
-            <h2>Movement Lab Student Artist in Residence</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Affiliation</span><span class="card-meta-value">Barnard Movement Lab</span></span>
-              <span><span class="card-meta-label">Role</span><span class="card-meta-value">Student Artist in Residence</span></span>
-              <span><span class="card-meta-label">Year</span><span class="card-meta-value">2025–2026</span></span>
-            </div>
-            <p>Interactive installations translating human gesture into synchronized robotic movement and stage lighting.</p>
-            <ul class="tag-list">
-              <li>ESP32</li><li>QLab</li><li>Eos</li><li>OSC</li><li>Robotics</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/audiovisual/cover.png" alt="Stage projection during Kintsugi" loading="lazy" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/the-roro.html" class="project-card">
-          <div class="project-visual">
-            <img src="assets/images/the-roro/cover.jpg" alt="Quadruped" loading="lazy">
+      <article class="make-directory__project" id="project-placeholder" aria-labelledby="a-darkness-ever-so-soft-title">
+        <a class="make-directory__project-link" href="projects/a-darkness-ever-so-soft.html" aria-labelledby="a-darkness-ever-so-soft-title">
+          <div class="make-directory__info">
+            <h2 id="a-darkness-ever-so-soft-title">A Darkness Ever So Soft</h2>
+            <p class="make-directory__meta">2025 · THE BLANC Gallery, New York</p>
+            <p class="make-directory__description">MIDI-driven visuals for Dr. Huijuan Ling’s composition, performed by pianist Jixue Yang.</p>
           </div>
-          <div class="project-info">
-            <h2>Quadruped</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Affiliation</span><span class="card-meta-value">Columbia Robotics Studio</span></span>
-              <span><span class="card-meta-label">Role</span><span class="card-meta-value">Full-Stack Software &amp; Hardware Engineer</span></span>
-              <span><span class="card-meta-label">Year</span><span class="card-meta-value">2025</span></span>
-            </div>
-            <p>A custom-fabricated and programmed quadruped robot built from its mechanics through its motion system.</p>
-            <ul class="tag-list">
-              <li>Raspberry Pi</li><li>Python</li><li>3D Printing</li><li>Fusion 360</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/project-placeholder/hero.jpg" alt="Audience watching a pianist beside a large projection screen" width="2880" height="1920" loading="lazy" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/audiovisual.html" class="project-card">
-          <div class="project-visual">
-            <img src="assets/images/audiovisual/cover.png" alt="Composing Audiovisual Space" loading="lazy">
+      <article class="make-directory__project" id="quadruped" aria-labelledby="the-roro-title">
+        <a class="make-directory__project-link" href="projects/the-roro.html" aria-labelledby="the-roro-title">
+          <div class="make-directory__info">
+            <h2 id="the-roro-title">RoRo</h2>
+            <p class="make-directory__meta">2025 · Robotics</p>
+            <p class="make-directory__description">A custom-built four-legged robot, designed, fabricated, and programmed from its mechanics to its motion system.</p>
           </div>
-          <div class="project-info">
-            <h2>Composing Audiovisual Space</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Affiliation</span><span class="card-meta-value">Manhattan School of Music - Ades Performance Space - Piano+ Performance Group</span></span>
-              <span><span class="card-meta-label">Role</span><span class="card-meta-value">Creative Technologist / TouchDesigner Artist</span></span>
-              <span><span class="card-meta-label">Year</span><span class="card-meta-value">2025</span></span>
-            </div>
-            <p>A live audiovisual performance exploring the tension between meditative calm and inner struggle through layered projections.</p>
-            <ul class="tag-list">
-              <li>TouchDesigner</li><li>Live Visuals</li><li>Performance</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/the-roro/cover.jpg" alt="The custom-built RoRo quadruped robot" loading="lazy" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/synaptic.html" class="project-card">
-          <div class="project-visual">
-            <img src="assets/images/synaptic/cover.jpg" alt="Synaptic" loading="lazy">
+      <article class="make-directory__project" id="tether" aria-labelledby="tether-title">
+        <a class="make-directory__project-link" href="projects/tether.html" aria-labelledby="tether-title">
+          <div class="make-directory__info">
+            <h2 id="tether-title">Tether</h2>
+            <p class="make-directory__meta">2025 · Wearable robotics</p>
+            <p class="make-directory__description">A neck-worn robotic mechanism turns a loved one’s remote input into a physical sensation.</p>
           </div>
-          <div class="project-info">
-            <h2>Synaptic</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Year</span><span class="card-meta-value">2025</span></span>
-            </div>
-            <p>Exploring light, depth, and transparency as a material language for representing neural connectivity.</p>
-            <ul class="tag-list">
-              <li>Arduino</li><li>LED Matrix</li><li>AI Image Generation</li><li>Acrylic Fabrication</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/tether/cover.jpg" alt="Tether neck-worn robotic mechanism" loading="lazy" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/light-magic.html" class="project-card">
-          <div class="project-visual">
-            <img src="assets/images/light-magic/system-overview.png" alt="Lighting system overview" width="1600" height="900" loading="lazy" style="object-fit: contain; background: #000">
+      <article class="make-directory__project" id="choreographic-response" aria-labelledby="creative-destruction-title">
+        <a class="make-directory__project-link" href="projects/creative-destruction.html" aria-labelledby="creative-destruction-title">
+          <div class="make-directory__info">
+            <h2 id="creative-destruction-title">Movement Lab Student Artist in Residence</h2>
+            <p class="make-directory__meta">2025–2026 · Barnard Movement Lab</p>
+            <p class="make-directory__description">Interactive installations translating human gesture into synchronized robotic movement and stage lighting.</p>
           </div>
-          <div class="project-info">
-            <h2>How to Make the Air Obey – Light Program</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Role</span><span class="card-meta-value">Light Design</span></span>
-            </div>
-            <p>An interactive program that turns audience gestures and speech into live stage lighting at Barnard’s Movement Lab.</p>
-            <ul class="tag-list">
-              <li>Gesture Recognition</li><li>Speech Recognition</li><li>OSC</li><li>ETC Eos</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/creative-destruction/cover.png" alt="Interactive installation at Barnard Movement Lab" loading="lazy" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/even-when-you-stand-still.html" class="project-card" id="even-when-you-stand-still">
-          <div class="project-visual">
-            <img src="assets/images/even-when-you-stand-still/ensemble.jpg" alt="Three performers reaching through a cool pool of stage light in Even When You Stand Still" width="1600" height="903" loading="lazy">
+      <article class="make-directory__project" id="light-magic" aria-labelledby="light-magic-title">
+        <a class="make-directory__project-link" href="projects/light-magic.html" aria-labelledby="light-magic-title">
+          <div class="make-directory__info">
+            <h2 id="light-magic-title">How to Make the Air Obey – Light Program</h2>
+            <p class="make-directory__meta">Lighting design · Barnard Movement Lab</p>
+            <p class="make-directory__description">An interactive program that turns audience gestures and speech into live stage lighting at Barnard’s Movement Lab.</p>
           </div>
-          <div class="project-info">
-            <h2>Even When You Stand Still</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Role</span><span class="card-meta-value">Light Design</span></span>
-            </div>
-            <p>Lighting design for Lynn Wilcox’s Student Artist-in-Residence (SAiR) performance at Barnard Movement Lab.</p>
-            <ul class="tag-list">
-              <li>Lighting Design</li><li>Dance</li><li>Performance</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/light-magic/system-overview.png" alt="Lighting system overview" width="1600" height="900" style="object-fit: contain; background: #000" loading="lazy" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/lighting-experiments.html" class="project-card">
-          <div class="project-visual">
-            <img src="assets/images/lighting-experiments/10-violet-room.webp" alt="Violet pools of theatrical light across the Barnard Movement Lab" loading="lazy">
+      <article class="make-directory__project" id="even-when-you-stand-still" aria-labelledby="even-when-you-stand-still-title">
+        <a class="make-directory__project-link" href="projects/even-when-you-stand-still.html" aria-labelledby="even-when-you-stand-still-title">
+          <div class="make-directory__info">
+            <h2 id="even-when-you-stand-still-title">Even When You Stand Still</h2>
+            <p class="make-directory__meta">Lighting design · Barnard Movement Lab</p>
+            <p class="make-directory__description">Lighting design for Lynn Wilcox’s Student Artist-in-Residence performance.</p>
           </div>
-          <div class="project-info">
-            <h2>Lighting Design Experiments</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Affiliation</span><span class="card-meta-value">Barnard Movement Lab</span></span>
-              <span><span class="card-meta-label">Role</span><span class="card-meta-value">Lighting Designer</span></span>
-              <span><span class="card-meta-label">Year</span><span class="card-meta-value">2025</span></span>
-            </div>
-            <p>Experiments with the Barnard Movement Lab’s ETC Eos lighting console during my Student Artist-in-Residence program.</p>
-            <ul class="tag-list">
-              <li>Lighting Design</li><li>ETC Eos</li><li>Spatial Experimentation</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/even-when-you-stand-still/ensemble.jpg" alt="Three performers reaching through cool blue stage lighting" width="1600" height="903" loading="lazy" decoding="async">
         </a>
+      </article>
 
-        <a href="projects/duck-pcb.html" class="project-card">
-          <div class="project-visual">
-            <img src="https://raw.githubusercontent.com/luluwangyy/creative-embedded-system-pcb/main/asset/kicad-design-screenshot.png" alt="KiCad layout of the duck-shaped PCB" loading="lazy">
+      <article class="make-directory__project" id="lighting-experiments" aria-labelledby="lighting-experiments-title">
+        <a class="make-directory__project-link" href="projects/lighting-experiments.html" aria-labelledby="lighting-experiments-title">
+          <div class="make-directory__info">
+            <h2 id="lighting-experiments-title">Lighting Design Experiments</h2>
+            <p class="make-directory__meta">2025 · Barnard Movement Lab</p>
+            <p class="make-directory__description">Experiments with the Barnard Movement Lab’s ETC Eos lighting console during my Student Artist-in-Residence program.</p>
           </div>
-          <div class="project-info">
-            <h2>The Duck: Custom PCB Design &amp; Fabrication</h2>
-            <div class="card-meta">
-              <span><span class="card-meta-label">Affiliation</span><span class="card-meta-value">Creative Embedded Systems</span></span>
-              <span><span class="card-meta-label">Role</span><span class="card-meta-value">PCB Design &amp; Fabrication</span></span>
-              <span><span class="card-meta-label">Year</span><span class="card-meta-value">2026</span></span>
-            </div>
-            <p>A duck-shaped PCB pendant I designed in KiCad, milled from copper-clad stock, and soldered by hand.</p>
-            <ul class="tag-list">
-              <li>KiCad</li><li>CNC Milling</li><li>Hand Soldering</li>
-            </ul>
-          </div>
+          <img class="make-directory__media" src="assets/images/lighting-experiments/10-violet-room.webp" alt="Violet pools of theatrical light across the Barnard Movement Lab" loading="lazy" decoding="async">
         </a>
-      </div>
-    </section>
+      </article>
+
+      <article class="make-directory__project" id="duck-pcb" aria-labelledby="duck-pcb-title">
+        <a class="make-directory__project-link" href="projects/duck-pcb.html" aria-labelledby="duck-pcb-title">
+          <div class="make-directory__info">
+            <h2 id="duck-pcb-title">The Duck: Custom PCB Design &amp; Fabrication</h2>
+            <p class="make-directory__meta">2026 · Creative Embedded Systems</p>
+            <p class="make-directory__description">A duck-shaped PCB pendant I designed in KiCad, milled from copper-clad stock, and soldered by hand.</p>
+          </div>
+          <img class="make-directory__media" src="https://raw.githubusercontent.com/luluwangyy/creative-embedded-system-pcb/main/asset/kicad-design-screenshot.png" alt="KiCad layout of the duck-shaped PCB" loading="lazy" decoding="async">
+        </a>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
