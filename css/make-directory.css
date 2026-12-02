@@ -54,11 +54,18 @@
   min-width: 0;
 }
 
-.make-directory__project-link {
+.make-directory__project {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.12fr);
   align-items: start;
   gap: clamp(1.5rem, 3vw, 3.75rem);
+}
+
+.make-directory__project-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
 
 .make-directory__info h2 {
@@ -67,8 +74,8 @@
   letter-spacing: -0.015em;
 }
 
-.make-directory__project-link:hover h2,
-.make-directory__project-link:focus-visible h2 {
+.make-directory__project-link:hover,
+.make-directory__project-link:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
@@ -118,7 +125,7 @@
 }
 
 @media (max-width: 38rem) {
-  .make-directory__project-link {
+  .make-directory__project {
     grid-template-columns: minmax(0, 1fr);
   }
 }
