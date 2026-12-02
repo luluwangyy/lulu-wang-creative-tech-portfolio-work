@@ -104,6 +104,11 @@
   background: var(--color-bg-alt);
 }
 
+iframe.make-directory__media {
+  position: relative;
+  z-index: 1;
+}
+
 .make-directory-page .site-footer {
   border-top: 0;
 }

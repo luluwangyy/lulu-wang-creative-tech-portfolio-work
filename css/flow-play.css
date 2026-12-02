@@ -1,0 +1,37 @@
+/* Flow's embedded gallery preview on Play. */
+.play-project--flow .play-embed {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #20201e;
+  box-shadow: 0 1.2rem 3.5rem rgba(35, 42, 53, 0.11);
+}
+
+.play-project--flow .play-embed__bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  font-size: 0.74rem;
+}
+
+.play-project--flow .play-embed__bar a { color: #fff; }
+.play-project--flow .play-embed__bar a:hover { color: #c8dfd8; }
+
+.play-project--flow iframe {
+  display: block;
+  width: 100%;
+  height: min(72vw, 52rem);
+  min-height: 38rem;
+  border: 0;
+  background: #20201e;
+}
+
+@media (max-width: 900px) {
+  .play-project--flow iframe {
+    height: 42rem;
+    min-height: 0;
+  }
+}

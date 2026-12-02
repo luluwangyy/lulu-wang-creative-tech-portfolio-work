@@ -1,0 +1,445 @@
+:root {
+  --bg: #0b0b0d;
+  --surface: rgba(255,255,255,0.06);
+  --surface-strong: rgba(255,255,255,0.1);
+  --border: rgba(255,255,255,0.12);
+  --text: #f2f0ec;
+  --text-dim: rgba(242,240,236,0.6);
+  --text-faint: rgba(242,240,236,0.38);
+  --accent: #e8c07d;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f2ee;
+    --surface: rgba(0,0,0,0.045);
+    --surface-strong: rgba(0,0,0,0.08);
+    --border: rgba(0,0,0,0.1);
+    --text: #1c1b19;
+    --text-dim: rgba(28,27,25,0.62);
+    --text-faint: rgba(28,27,25,0.4);
+    --accent: #a9711f;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0d; --surface: rgba(255,255,255,0.06); --surface-strong: rgba(255,255,255,0.1);
+  --border: rgba(255,255,255,0.12); --text: #f2f0ec; --text-dim: rgba(242,240,236,0.6);
+  --text-faint: rgba(242,240,236,0.38); --accent: #e8c07d;
+}
+:root[data-theme="light"] {
+  --bg: #f4f2ee; --surface: rgba(0,0,0,0.045); --surface-strong: rgba(0,0,0,0.08);
+  --border: rgba(0,0,0,0.1); --text: #1c1b19; --text-dim: rgba(28,27,25,0.62);
+  --text-faint: rgba(28,27,25,0.4); --accent: #a9711f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#canvas-container canvas {
+  display: block;
+  transition: filter 0.4s ease;
+}
+#canvas-container.drag-over canvas {
+  filter: brightness(1.15) saturate(1.1);
+}
+
+#empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.6s ease;
+}
+#empty-state p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, 3vw, 30px);
+  color: var(--text-faint);
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin: 0;
+}
+.tap-hint { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .tap-hint { display: inline; }
+}
+body.has-layers #empty-state { opacity: 0; }
+
+#loading-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#loading-indicator.hidden { opacity: 0; }
+#loading-indicator p {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  margin: 0;
+}
+.spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* A light, semi-opaque card behind text that sits on top of the animating
+   canvas, so title/description/caption stay legible once particles are
+   flowing underneath, in either theme. */
+.text-plate {
+  position: relative;
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 12px 34px 12px 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.text-plate h1,
+.text-plate .subtitle,
+.text-plate .caption-title,
+.text-plate .caption-meta {
+  color: #1c1b19;
+}
+.text-plate .subtitle,
+.text-plate .caption-meta {
+  color: rgba(28,27,25,0.66);
+}
+.text-plate .caption-meta a { color: rgba(28,27,25,0.66); }
+
+#site-header {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  max-width: 340px;
+  transition: opacity 0.6s ease;
+}
+body.has-layers #site-header { opacity: 0.92; }
+#site-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  margin: 0 0 4px 0;
+}
+#site-header .subtitle {
+  font-size: 11.5px;
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.5;
+}
+/* Upright sans-serif rather than italic serif — noticeably easier to read
+   at paragraph length than the display font used for the short subtitle. */
+#site-header .subtitle-meaning {
+  margin: 0;
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+}
+.subtitle-meaning-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 8px;
+  transition: grid-template-rows 0.3s ease, margin-top 0.3s ease, opacity 0.25s ease;
+}
+.subtitle-meaning-wrap > p { overflow: hidden; min-height: 0; }
+.subtitle-meaning-wrap.collapsed {
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+}
+
+.desc-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(28,27,25,0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.desc-toggle:hover { color: rgba(28,27,25,0.75); background: rgba(0,0,0,0.06); }
+.desc-toggle svg {
+  width: 13px; height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.desc-toggle .icon-open { display: none; }
+.desc-toggle[aria-pressed="true"] .icon-close { display: none; }
+.desc-toggle[aria-pressed="true"] .icon-open { display: block; }
+
+#top-controls {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.has-layers-only {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+body.has-layers .has-layers-only {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  color: var(--text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.icon-btn:hover { background: var(--surface-strong); color: var(--text); transform: scale(1.06); }
+.icon-btn svg {
+  width: 16px; height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#audioToggle .icon-unmuted { display: none; }
+#audioToggle[aria-pressed="true"] .icon-muted { display: none; }
+#audioToggle[aria-pressed="true"] .icon-unmuted { display: block; }
+
+#settings-panel {
+  position: fixed;
+  top: 72px;
+  right: 28px;
+  z-index: 3;
+  width: 200px;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform-origin: top right;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#settings-panel.hidden {
+  opacity: 0;
+  transform: scale(0.94) translateY(-6px);
+  pointer-events: none;
+}
+#settings-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#settings-panel input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+}
+#settings-panel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+#settings-panel input[type="range"]::-moz-range-thumb {
+  width: 12px; height: 12px; border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+#resetBtn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+#resetBtn:hover { color: var(--accent); }
+
+#caption {
+  position: fixed;
+  bottom: 118px;
+  left: 24px;
+  z-index: 3;
+  max-width: 280px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+#caption.hidden { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.caption-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  margin: 0;
+}
+.caption-meta {
+  font-size: 11px;
+  margin: 2px 0 0 0;
+  letter-spacing: 0.02em;
+}
+
+#tray-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 14px 24px 10px;
+  background: linear-gradient(to top, var(--bg) 40%, transparent);
+}
+
+#tray {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scrollbar-width: thin;
+}
+#tray::-webkit-scrollbar { height: 4px; }
+#tray::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.tray-item {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  cursor: grab;
+  position: relative;
+  background: var(--surface);
+  transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.4s ease;
+  opacity: 0;
+  animation: tray-in 0.5s ease forwards;
+}
+.tray-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tray-item:hover { transform: translateY(-3px); }
+.tray-item.active { border-color: var(--accent); }
+.tray-item.dragging { opacity: 0.4; }
+
+@keyframes tray-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.credit {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
+}
+.credit a { color: var(--text-faint); text-decoration: underline; text-underline-offset: 2px; }
+.credit a:hover { color: var(--text-dim); }
+
+/* Larger preview shown while hovering a tray thumbnail (desktop only —
+   there's no hover state on touch, so this simply never gets shown there). */
+#hover-preview {
+  position: fixed;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#hover-preview.visible { opacity: 1; transform: none; }
+#hover-preview img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid var(--bg);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.35);
+}
+@media (hover: none) and (pointer: coarse) {
+  #hover-preview { display: none; }
+}
+
+@media (max-width: 640px) {
+  #site-header { left: 14px; top: 14px; max-width: 220px; }
+  #top-controls { right: 14px; top: 14px; }
+  #settings-panel { right: 14px; width: 176px; }
+  #caption { left: 14px; bottom: 108px; max-width: 220px; }
+  #tray-wrap { padding: 10px 14px 8px; }
+  .tray-item { width: 48px; height: 48px; }
+  .text-plate { padding: 9px 30px 9px 12px; }
+}

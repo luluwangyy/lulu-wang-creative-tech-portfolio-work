@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flow — a study in Impressionist and Post-Impressionist motion</title>
+<meta name="description" content="Drag a Van Gogh, Morisot, Sisley, or Pissarro painting from The Met's collection onto a generative flow field and watch its brushwork come alive as motion.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="canvas-container">
+    <div id="empty-state">
+      <p>drag a painting in<span class="tap-hint"> · or tap one below</span></p>
+    </div>
+    <div id="loading-indicator" class="hidden">
+      <div class="spinner"></div>
+      <p>loading painting…</p>
+    </div>
+  </div>
+
+  <header id="site-header">
+    <div class="text-plate">
+      <button id="descToggle" class="desc-toggle" aria-label="Hide description" aria-pressed="false" title="Hide description">
+        <svg viewBox="0 0 24 24" class="icon-close"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        <svg viewBox="0 0 24 24" class="icon-open"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <h1>Flow</h1>
+      <p class="subtitle">A study in Impressionist and Post-Impressionist motion.</p>
+      <div class="subtitle-meaning-wrap">
+        <p class="subtitle subtitle-meaning">Impressionist brushwork already holds motion within stillness. Flow reads that brushwork as a flow field, animating thousands of particles through each painting's strokes and light to reveal it — through the lens of computer vision.</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="top-controls">
+    <button id="clearBtn" class="icon-btn has-layers-only" aria-label="Clear current painting" title="Clear">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+    </button>
+    <button id="audioToggle" class="icon-btn" aria-label="Toggle ambient sound" aria-pressed="false" title="Sound">
+      <svg viewBox="0 0 24 24" class="icon-muted"><path d="M4 9v6h4l5 5V4L8 9H4z"/><line x1="16" y1="9" x2="21" y2="14"/><line x1="21" y1="9" x2="16" y2="14"/></svg>
+      <svg viewBox="0 0 24 24" class="icon-unmuted"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg>
+    </button>
+    <button id="settingsToggle" class="icon-btn" aria-label="Toggle settings" aria-expanded="false" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.1.36.34.68.65.9.31.23.68.36 1.06.35H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.05z"/></svg>
+    </button>
+  </div>
+
+  <div id="settings-panel" class="hidden">
+    <label>
+      <span>Speed</span>
+      <input type="range" id="speedSlider" min="0" max="100" step="1" value="60">
+    </label>
+    <label>
+      <span>Density</span>
+      <input type="range" id="densitySlider" min="0" max="100" step="1" value="95">
+    </label>
+    <label>
+      <span>Trail length</span>
+      <input type="range" id="trailSlider" min="0" max="100" step="1" value="80">
+    </label>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <div id="caption" class="hidden">
+    <div class="text-plate">
+      <p class="caption-title"></p>
+      <p class="caption-meta"></p>
+    </div>
+  </div>
+
+  <footer id="tray-wrap">
+    <div id="tray" aria-label="Impressionist paintings, drag or tap to add"></div>
+    <p class="credit">Artworks via <a href="https://www.metmuseum.org/art/collection/search" target="_blank" rel="noopener">The Met Open Access</a> · flow field study by Yueyi Lulu Wang · <a href="https://github.com/luluwangyy/Flow_art_new/tree/main" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <div id="hover-preview" aria-hidden="true"><img alt=""></div>
+
+  <audio id="ambientAudio" src="assets/night_long.mp3" loop muted preload="none"></audio>
+
+  <script src="js/met-api.js"></script>
+  <script src="js/sketch.js"></script>
+  <script src="js/gallery-tray.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/description-toggle.js"></script>
+</body>
+</html>
