@@ -97,6 +97,7 @@
 .make-directory__media {
   display: block;
   width: 100%;
+  height: auto;
   border: 0;
   aspect-ratio: 16 / 9;
   object-fit: cover;
