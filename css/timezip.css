@@ -1,0 +1,96 @@
+/* Time.zip media and excerpt gallery */
+.timezip-excerpt-figure{margin:0}
+.timezip-excerpt-figure figcaption{margin-top:.75rem;font-size:.85rem;line-height:1.5;opacity:.7}
+.timezip-excerpts a{cursor:zoom-in}
+.timezip-gallery-open{overflow:hidden}
+.timezip-gallery{margin:auto;padding:1.25rem;width:min(960px,94vw);max-width:94vw;height:94vh;height:94dvh;max-height:94dvh;border:0;background:#fff;color:inherit;font:inherit}
+.timezip-gallery[open]{display:flex;flex-direction:column;gap:1rem}
+.timezip-gallery::backdrop{background:rgba(0,0,0,.65)}
+.timezip-gallery__header,.timezip-gallery__controls{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-shrink:0;font-size:.85rem}
+.timezip-gallery__header p{margin:0;line-height:1.5}
+.timezip-gallery button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:.5rem .8rem;cursor:pointer;white-space:nowrap}
+.timezip-gallery__image{display:block;flex:1;min-height:0;width:100%;object-fit:contain}
+.timezip-project .timezip-media{aspect-ratio:auto}
+.timezip-project .timezip-media video{position:static;display:block;width:100%;height:auto;object-fit:contain}
+.timezip-project .timezip-documentation{margin-top:1.75rem}
+.timezip-project .timezip-actions{margin-top:1.5rem}
+.timezip-project .project-detail-body p{line-height:1.75}
+.timezip-project .project-section a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.timezip-project .timezip-excerpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.75rem;align-items:start}
+.timezip-project .timezip-excerpts a{display:block;min-width:0}
+.timezip-project .timezip-excerpts img{display:block;width:100%;height:auto}
+@media(max-width:600px){.timezip-project .timezip-excerpts{grid-template-columns:repeat(3,minmax(220px,1fr));overflow-x:auto;padding-bottom:.75rem}}
+
+/* Time.zip presentation within the shared case-study layout */
+.timezip-project {
+  --case-ink: var(--color-text);
+  --case-accent: var(--color-emphasis);
+  --case-wash: var(--color-bg-alt);
+}
+
+.timezip-project .case-layout {
+  padding-bottom: 0;
+}
+
+.timezip-project .project-detail-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.timezip-project .project-detail-hero {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timezip-project .project-detail-visual {
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.timezip-project .timezip-mobile-back {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .timezip-project .timezip-mobile-back {
+    display: inline-block;
+    justify-self: start;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Match the original case study's closing card. */
+.timezip-project .next-project {
+  padding: 3rem var(--gutter) 6rem;
+}
+
+.timezip-project .next-project-link {
+  justify-content: flex-start;
+  gap: 1rem;
+  min-height: 0;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+
+.timezip-project .next-project-link:hover {
+  transform: translateY(-4px);
+  background: var(--color-bg-alt);
+}
+
+.timezip-project .next-project-link:focus-visible {
+  outline: 2px solid currentColor;
+}
+
+.timezip-project .next-project .related-card-title {
+  font: italic 300 1.3rem/1.5 var(--font-serif-highlight);
+  letter-spacing: normal;
+  text-decoration: none;
+}
+
+.timezip-project .next-project__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font: inherit;
+}

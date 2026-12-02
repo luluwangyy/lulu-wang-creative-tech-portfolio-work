@@ -1,0 +1,249 @@
+/* Shared project layout, distributed from yueyi-wang-portfolio. */
+main .case-layout,
+main .project-detail-split:has(> .project-detail-body) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  align-items: start;
+  gap: clamp(2rem, 3.5vw, 3.5rem);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--gutter, 1.25rem);
+}
+
+main .project-detail-split:has(> .project-detail-body) {
+  max-width: var(--content-max, 1180px);
+}
+
+main .project-detail-split:has(> .project-detail-body:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+main .case-layout > .case-story,
+main .project-detail-split > .project-detail-body {
+  min-width: 0;
+  padding-inline: 0;
+}
+
+main .project-detail-split > .project-detail-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+main .project-detail-split > .project-detail-body > .project-section:first-child {
+  margin-top: 0;
+}
+
+/* The site's root scroll padding already clears the floating navigation. */
+main .case-layout .case-section[id],
+main .project-detail-split .project-section[id],
+main .project-detail-split > .project-detail-body[id] {
+  scroll-margin-block-start: 0;
+}
+
+main .case-layout > .case-rail,
+main .project-detail-split > .project-toc {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+  min-width: 0;
+}
+
+main .case-rail > .case-rail__sticky {
+  width: auto;
+  transform: none;
+}
+
+main .project-detail-split > .project-meta-col {
+  min-width: 0;
+  flex-flow: column nowrap;
+  overflow-wrap: anywhere;
+}
+
+main :is(.case-rail__eyebrow, .project-toc .project-toc__label) {
+  margin-bottom: 0.8rem;
+  color: var(--color-text-muted);
+  font-size: 0.69rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+main :is(.case-rail .case-nav, .project-toc .project-toc__list) {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-inline-start: 1px solid var(--color-border);
+  list-style: none;
+}
+
+main :is(.case-nav .case-nav__link, .project-toc .project-toc__link) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+main :is(.case-nav .case-nav__link, .project-toc .project-toc__link)::before {
+  content: "";
+  position: absolute;
+  display: block;
+  inset-block: 0.35rem;
+  inset-inline-start: -1px;
+  width: 2px;
+  background: var(--case-accent, var(--color-emphasis));
+  transform: scaleY(0);
+  transition: transform 220ms var(--ease, ease);
+}
+
+main :is(.case-nav .case-nav__link, .project-toc .project-toc__link):is(:hover, .is-active) {
+  color: var(--case-ink, var(--color-text));
+}
+
+main :is(.case-nav .case-nav__link, .project-toc .project-toc__link).is-active {
+  font-weight: 600;
+}
+
+main :is(.case-nav .case-nav__link, .project-toc .project-toc__link).is-active::before {
+  transform: scaleY(1);
+}
+
+main .project-detail-hero .project-meta--horizontal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 1.25rem clamp(1rem, 2vw, 1.5rem);
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--color-border);
+}
+
+main .project-meta--horizontal :is(.meta-label, .meta-value) {
+  display: block;
+}
+
+main .project-meta--horizontal .meta-value {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.case-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  main .case-layout,
+  main .project-detail-split:has(> .project-detail-body) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main .project-detail-split > .project-meta-col {
+    flex-flow: row wrap;
+  }
+
+  main .project-detail-split > .project-toc {
+    position: static;
+  }
+
+  main .project-toc .project-toc__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border: 0;
+  }
+
+  main .project-toc .project-toc__link {
+    min-height: 44px;
+    padding-inline: 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+  }
+
+  main .project-toc .project-toc__link.is-active {
+    border-color: var(--case-accent, var(--color-emphasis));
+  }
+
+  main .project-toc .project-toc__link::before {
+    display: none;
+  }
+
+  main .case-layout > .case-rail {
+    display: none;
+  }
+
+  main .case-mobile-nav {
+    position: fixed;
+    top: 4.45rem;
+    right: clamp(0.85rem, 1.5vw, 1.25rem);
+    z-index: 45;
+    display: block;
+  }
+
+  .case-mobile-nav .case-mobile-nav__trigger {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--case-ink, var(--color-text));
+    cursor: pointer;
+    box-shadow: 0 0.35rem 1.25rem rgba(35, 42, 53, 0.08);
+  }
+
+  .case-mobile-nav .case-mobile-nav__index {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .case-mobile-nav .case-mobile-nav__menu {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    right: 0;
+    width: min(16rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 9rem);
+    overflow-y: auto;
+    padding: 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 1rem 2.5rem rgba(35, 42, 53, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .case-mobile-nav.is-open .case-mobile-nav__menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .case-mobile-nav__menu a {
+    display: grid;
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.72rem 0.75rem;
+    border-radius: 0.55rem;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  .case-mobile-nav__menu a span {
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+  }
+
+  .case-mobile-nav__menu a:is(:hover, .is-active) {
+    background: var(--case-wash, var(--color-bg-alt));
+    color: var(--case-ink, var(--color-text));
+  }
+}

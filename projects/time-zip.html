@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Time.zip — Lulu Yueyi Wang</title>
+  <meta name="description" content="Time.zip is an interactive visual diary built from emails Lulu Yueyi Wang has been sending herself since February 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Averia+Serif+Libre:ital,wght@0,300;1,300&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/style.css?v=project-loop-fixed">
+  <link rel="stylesheet" href="../css/timezip.css?v=contents-layout-1">
+  <link rel="stylesheet" href="../css/project-layout.css?v=2">
+</head>
+<body class="case-study timezip-project">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="nav-morph">
+        <button type="button" class="nav-morph__trigger" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+          <svg class="nav-morph__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <nav class="segmented-control" aria-label="Primary" id="primary-nav">
+          <span class="segmented-control__pill" aria-hidden="true"></span>
+          <a href="../index.html" class="segmented-control__item">Home</a>
+          <a href="../make.html" class="segmented-control__item">Make</a>
+          <a href="../work.html" class="segmented-control__item">Work</a>
+          <a href="../play.html" class="segmented-control__item is-active" aria-current="location">Play</a>
+          <a href="../about.html" class="segmented-control__item">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="case-mobile-nav">
+      <button class="case-mobile-nav__trigger" type="button" aria-label="Open section navigation" aria-expanded="false" aria-controls="timezip-mobile-contents">
+        <span class="case-mobile-nav__index" aria-hidden="true">01</span>
+      </button>
+      <nav class="case-mobile-nav__menu" id="timezip-mobile-contents" aria-label="Case study sections">
+        <a class="is-active" href="#overview" aria-current="true"><span>01</span> Overview</a>
+        <a href="#context"><span>02</span> Context</a>
+        <a href="#email-diary"><span>03</span> Writing email to myself</a>
+        <a href="#language-and-gesture"><span>04</span> Language and gesture</a>
+        <a href="#spatial-library"><span>05</span> Linear or non-linear time</a>
+        <a href="#fragments"><span>06</span> Fragments and intimacy</a>
+      </nav>
+    </div>
+
+    <div class="case-layout">
+      <aside class="case-rail" aria-label="Time.zip case study navigation">
+        <div class="case-rail__sticky">
+          <a href="../play.html#dry" class="case-back-link">← Back to Play</a>
+          <p class="case-rail__eyebrow">In this project</p>
+          <nav class="case-nav" aria-label="On this page">
+            <a class="case-nav__link is-active" href="#overview" aria-current="true">Overview</a>
+            <a class="case-nav__link" href="#context">Context</a>
+            <a class="case-nav__link" href="#email-diary">Writing email to myself</a>
+            <a class="case-nav__link" href="#language-and-gesture">Language and gesture</a>
+            <a class="case-nav__link" href="#spatial-library">Linear or non-linear time</a>
+            <a class="case-nav__link" href="#fragments">Fragments and intimacy</a>
+          </nav>
+        </div>
+      </aside>
+
+      <article class="case-story project-detail-body" aria-labelledby="timezip-title">
+        <a href="../play.html#dry" class="case-back-link timezip-mobile-back">← Back to Play</a>
+        <section class="project-detail-hero" id="overview" aria-labelledby="timezip-title">
+          <h1 id="timezip-title">Time.zip</h1>
+          <p class="project-subtitle">An interactive visual diary built from emails I have been sending myself since February 2025.</p>
+          <div class="project-detail-visual" id="demo-video">
+            <div class="project-visual timezip-media">
+              <video controls autoplay muted playsinline preload="metadata" poster="../assets/images/dry-demo-poster.jpg" aria-label="Time.zip demo">
+                <source src="../assets/videos/dry/diary-entry-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="timezip-actions"><a class="play-project__button play-project__button--primary" href="https://luluwangyy.github.io/day-to-day/portfolio/">Explore interactive diary</a></div>
+        </section>
+
+        <section class="project-section" id="context">
+          <h2>Context</h2>
+          <p>Since February 2025, I have been sending diary entries to myself by email. Time.zip grew out of a wish to see this everyday record take shape: to give my life a three-dimensional form that I could move through, look back on, and rearrange. It is an interactive creative-coding project that turns these emails into a collection of animated drawings.</p>
+          <p>Each day becomes a slice. Together, the slices form either a linear, rectangular volume or a torus, a circular body of accumulated days. I can expand the space between entries or bring them close together, seeing individual moments alongside the larger shape they make.</p>
+          <p>A large language model helps me work with the entries in two ways. First, it identifies intimate sentences and passages to withhold, leaving gaps inspired by Anne Carson’s translation of Sappho, <em>If Not, Winter</em>. Then it interprets the language and emotional tone of each entry to shape a drawing through parameters such as movement, density, and colour. The result is a way of sharing the texture of my days while keeping parts of the writing to myself.</p>
+        </section>
+        <section class="project-section" id="email-diary">
+          <h2>Writing email to myself</h2>
+          <p>I used to move between different apps, books, and notebooks, always changing where I kept my diary. Although email was designed for communicating with others, it was already so embedded in my everyday life that sending messages to myself became a natural way to keep a personal record.</p>
+          <div class="project-visual timezip-media timezip-documentation">
+            <video class="autoplay-loop" controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/timezip-gmail-poster.jpg" aria-label="Email diary documentation">
+              <source src="../assets/videos/dry/gmail-documentation.mp4" type="video/mp4">
+            </video>
+          </div>
+        </section>
+        <section class="project-section" id="language-and-gesture">
+          <h2>Language and gesture</h2>
+          <p>As a painter and sculptor, I have always been interested in how gestures carry emotion. The movement, pressure, and rhythm of a brushstroke can reveal something of the feeling behind a painting. In this project, I explore how that sensitivity might extend to written language. I use a large language model to interpret each diary entry and translate qualities of its language and emotional tone into parameters for a creative-coding system. Each email becomes an animated drawing, carrying traces of that day through the movement, density, and colour of its marks.</p>
+          <div class="project-visual timezip-media timezip-documentation">
+            <video class="autoplay-loop" controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/timezip-language-gesture-poster.jpg" aria-label="Language and gesture documentation">
+              <source src="../assets/videos/dry/language-and-gesture.mp4" type="video/mp4">
+            </video>
+          </div>
+        </section>
+        <section class="project-section" id="spatial-library">
+          <h2>Linear or non-linear time</h2>
+          <p>The drawings form an interactive library with two spatial arrangements. In the linear view, individual days stack into a rectangular volume, and viewers can adjust their spacing to expand or compress the accumulated record. In the torus view, each day becomes a slice of a circular body. This arrangement reflects my sense that time might not be linear.</p>
+          <div class="project-visual timezip-media timezip-documentation">
+            <video class="autoplay-loop" controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/timezip/linear-view-poster.jpg" aria-label="Linear view">
+              <source src="../assets/videos/dry/linear-view.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="project-visual timezip-media timezip-documentation">
+            <video class="autoplay-loop" controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/timezip/torus-view-poster.jpg" aria-label="Torus view">
+              <source src="../assets/videos/dry/torus-view.mp4" type="video/mp4">
+            </video>
+          </div>
+        </section>
+        <section class="project-section" id="fragments">
+          <h2>Fragments and intimacy</h2>
+          <p>The presentation of the text draws inspiration from Anne Carson’s translation of Sappho, <a href="https://www.virago.co.uk/titles/anne-carson/if-not-winter-the-complete-fragments-of-sappho/9781844080816/"><em>If Not, Winter</em></a>, where brackets and white space mark passages lost over time. I adapt this visual language to deliberately withhold intimate words and phrases from my diary.</p>
+          <figure class="timezip-excerpt-figure">
+          <div class="timezip-excerpts" aria-label="Excerpts from If Not, Winter, translated by Anne Carson">
+            <a href="../assets/images/timezip/if-not-winter-23.png" data-excerpt-open aria-haspopup="dialog"><img src="../assets/images/timezip/if-not-winter-23.png" alt="If Not, Winter, page 23: brackets and white space surrounding the fragment" width="714" height="1131" loading="lazy"></a>
+            <a href="../assets/images/timezip/if-not-winter-193.png" data-excerpt-open aria-haspopup="dialog"><img src="../assets/images/timezip/if-not-winter-193.png" alt="If Not, Winter, page 193: fragments arranged with brackets and gaps" width="742" height="1147" loading="lazy"></a>
+            <a href="../assets/images/timezip/if-not-winter-187.png" data-excerpt-open aria-haspopup="dialog"><img src="../assets/images/timezip/if-not-winter-187.png" alt="If Not, Winter, page 187: verse interrupted by missing passages" width="738" height="1144" loading="lazy"></a>
+          </div>
+          <figcaption>Excerpts from <em>If Not, Winter: Fragments of Sappho</em>, translated by Anne Carson.</figcaption>
+          </figure>
+        </section>
+      </article>
+    </div>
+    <nav class="related-projects next-project" aria-label="Continue through the projects"><a href="../draw-with-sound.html" class="related-card next-project-link"><span class="related-card-title">Draw with Sound</span></a><p class="next-project__hint next-project-hint">Next project</p></nav>
+  </main>
+  <dialog class="timezip-gallery" aria-labelledby="excerpt-gallery-title">
+    <div class="timezip-gallery__header">
+      <p id="excerpt-gallery-title"><em>If Not, Winter</em> — Sappho, translated by Anne Carson</p>
+      <button type="button" data-excerpt-close aria-label="Close excerpt gallery">Close ×</button>
+    </div>
+    <img class="timezip-gallery__image" alt="">
+    <div class="timezip-gallery__controls">
+      <button type="button" data-excerpt-prev aria-label="Previous excerpt">← Previous</button>
+      <span data-excerpt-position aria-live="polite"></span>
+      <button type="button" data-excerpt-next aria-label="Next excerpt">Next →</button>
+    </div>
+  </dialog>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Yueyi Lulu Wang</span>
+      <div class="footer-links">
+        <a href="mailto:lulu.yueyi.wang@gmail.com">Email</a>
+        <a href="https://github.com/luluwangyy" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=spira-1"></script>
+  <script src="../js/next-project.js?v=project-loop" defer></script>
+  <script src="../js/timezip-gallery.js" defer></script>
+</body>
+</html>
