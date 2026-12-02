@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c0f">
+  <title>Imagine — Yueyi Lulu Wang</title>
+  <meta name="description" content="Generative film, AI art stories, and creative AI research by Yueyi Lulu Wang.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Averia+Serif+Libre:ital,wght@0,300;1,300&amp;family=VT323&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css?v=imagine-navigation-1">
+  <link rel="stylesheet" href="css/imagine.css?v=method-labels-2">
+  <link rel="stylesheet" href="css/space-odyssey.css?v=frosted-features-2">
+</head>
+<body class="project-index-page imagine-index">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="segmented-control" aria-label="Primary">
+        <span class="segmented-control__pill" aria-hidden="true"></span>
+        <a href="index.html" class="segmented-control__item">Home</a>
+        <a href="make.html" class="segmented-control__item">Make</a>
+        <a href="imagine.html" class="segmented-control__item is-active" aria-current="page">Imagine</a>
+        <a href="work.html" class="segmented-control__item">Work</a>
+        <a href="play.html" class="segmented-control__item">Play</a>
+        <a href="about.html" class="segmented-control__item">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="collection-hero collection-hero--imagine">
+      <p class="collection-hero__index">02 / Imagine</p>
+      <h1>Stories and creative tools shaped with generative systems.</h1>
+      <p>I see AI as a new creative medium.</p>
+    </section>
+
+    <section class="projects projects--collection" aria-label="Generative film and research projects">
+      <article class="space-feature quixote-feature" aria-labelledby="quixote-feature-title">
+        <div class="space-feature__intro">
+          <span class="imagine-method">Generative Video</span>
+          <h2 id="quixote-feature-title">After Don Quixote Fought the Windmills</h2>
+          <dl class="quixote-feature__workflow" aria-label="Project workflow">
+            <div>
+              <dt>Text to image</dt>
+              <dd>Seedance 5.0</dd>
+            </div>
+            <div>
+              <dt>Image to video</dt>
+              <dd>Seedance 2.5</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="quixote-feature__film">
+          <iframe src="https://www.youtube-nocookie.com/embed/HL7YtR9VAH8?rel=0"
+            title="After Don Quixote Fought the Windmills"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+      </article>
+
+      <article class="space-feature" aria-labelledby="space-feature-title">
+        <div class="space-feature__intro">
+          <span class="imagine-method">Procedural 3D</span>
+          <h2 id="space-feature-title">Space Odyssey 2026</h2>
+          <p>Inside an orbital archive, a lone figure sits beneath an eclipsing planet. See the Blender model come to life in the finished film.</p>
+          <a class="space-feature__link" href="projects/space-odyssey-2026.html">View project <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <figure class="space-feature__film" data-space-film>
+          <button type="button" data-space-sound hidden>Play with sound</button>
+          <video id="space-feature-video" controls muted loop playsinline preload="none"
+            poster="assets/images/space-odyssey-2026/film-poster.jpg"
+            aria-label="Space Odyssey 2026 final film">
+            <source src="assets/videos/space-odyssey-2026/final-film.mp4" type="video/mp4">
+            <a href="assets/videos/space-odyssey-2026/final-film.mp4">Open the final film</a>
+          </video>
+        </figure>
+
+        <figure class="space-feature__model">
+          <figcaption>3D model</figcaption>
+          <div class="space-model-frame">
+            <img src="assets/images/space-odyssey-2026/model-and-render.jpg" width="2634" height="3510"
+              alt="Gray Blender model of an orbital archive with an oval window and spiral stairs" loading="lazy">
+          </div>
+        </figure>
+      </article>
+
+      <article class="play-project dali-nyc-project" id="dali-nyc" aria-labelledby="dali-nyc-project-title">
+        <div class="play-project__intro">
+          <div class="play-project__heading">
+            <div class="imagine-method-row">
+              <span class="imagine-method">Procedural 3D</span>
+              <span class="imagine-method-detail">Interactive 3D / WebGL</span>
+            </div>
+            <h2 id="dali-nyc-project-title">Dalí NYC</h2>
+          </div>
+          <div class="play-project__summary">
+            <p class="play-project__description">Drag a painted elephant into New York’s East River, then orbit a live black-and-white view as four long-legged elephants cross at dusk.</p>
+            <div class="play-project__actions" aria-label="Dalí NYC project links">
+              <a class="play-project__button play-project__button--primary" href="experiments/dali-nyc/index.html" target="_blank" rel="noopener">Open project ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="play-embed dali-nyc-project__embed" aria-label="Embedded Dalí NYC interactive experience">
+          <div class="play-embed__bar">
+            <a href="experiments/dali-nyc/index.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+          </div>
+          <iframe src="experiments/dali-nyc/index.html"
+            title="Dalí NYC — interactive East River elephant crossing"
+            loading="lazy"
+            allow="autoplay"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </article>
+
+      <article class="space-feature elephant-feature" aria-labelledby="elephant-feature-title">
+        <div class="space-feature__intro">
+          <span class="imagine-method">Procedural 3D</span>
+          <h2 id="elephant-feature-title">Dalí Elephant</h2>
+          <p>A surreal animation study inspired by Salvador Dalí’s long-legged elephants, shown as a finished sound-led piece alongside its render.</p>
+        </div>
+
+        <div class="elephant-feature__media">
+          <figure class="elephant-feature__video elephant-feature__video--final">
+            <figcaption class="elephant-feature__caption">
+              <strong>Final video</strong>
+            </figcaption>
+            <video controls playsinline preload="metadata"
+              poster="assets/images/dali-elephant/final-poster.jpg"
+              aria-label="Dalí Elephant final animation with sound">
+              <source src="assets/videos/dali-elephant/final.mp4" type="video/mp4">
+              <a href="assets/videos/dali-elephant/final.mp4">Open the final video</a>
+            </video>
+          </figure>
+
+          <figure class="elephant-feature__video elephant-feature__video--render">
+            <figcaption class="elephant-feature__caption">
+              <strong>Render video and 3D model</strong>
+            </figcaption>
+            <video controls playsinline preload="metadata"
+              poster="assets/images/dali-elephant/render-poster.jpg"
+              aria-label="Dalí Elephant render video">
+              <source src="assets/videos/dali-elephant/render.mp4" type="video/mp4">
+              <a href="assets/videos/dali-elephant/render.mp4">Open the render video</a>
+            </video>
+          </figure>
+        </div>
+      </article>
+
+      <article class="space-feature imagine-film-feature" id="there-there" aria-labelledby="there-there-title">
+        <div class="space-feature__intro">
+          <div class="imagine-film-feature__details">
+            <span class="imagine-method">Generative Video</span>
+            <h2 id="there-there-title"><em>There, There</em></h2>
+            <p>An unexpected encounter across New York and an art gallery reconnects a young woman with childhood wonder.</p>
+            <div class="card-meta">
+              <span><span class="card-meta-label">Format</span><span class="card-meta-value">AI Short Film</span></span>
+              <span><span class="card-meta-label">Tools</span><span class="card-meta-value">Flick · GPT · Seedance 2.5 · ElevenLabs Music</span></span>
+            </div>
+            <ul class="tag-list">
+              <li>AI Filmmaking</li><li>Creative Direction</li><li>Narrative</li>
+            </ul>
+          </div>
+          <a class="space-feature__link" href="projects/there-there.html" aria-label="View There, There project">View project <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-visual imagine-film-feature__media">
+          <button type="button" class="video-facade"
+            data-embed-src="https://www.youtube-nocookie.com/embed/mYQ36hGFIvU?autoplay=1&amp;rel=0"
+            data-embed-title="There, There"
+            data-embed-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            data-embed-referrer="strict-origin-when-cross-origin"
+            aria-label="Play There, There">
+            <img src="https://img.youtube.com/vi/mYQ36hGFIvU/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <span class="video-facade-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+        </div>
+      </article>
+
+      <article class="space-feature imagine-film-feature" id="ai-art-story" aria-labelledby="ai-art-story-title">
+        <div class="space-feature__intro">
+          <div class="imagine-film-feature__details">
+            <span class="imagine-method">Generative Video</span>
+            <h2 id="ai-art-story-title">AI Art Story</h2>
+            <p>Films that move through painted worlds while exploring depth, visual continuity, editing, and narrative direction.</p>
+            <div class="card-meta">
+              <span><span class="card-meta-label">Format</span><span class="card-meta-value">Generative Art Films</span></span>
+              <span><span class="card-meta-label">Years</span><span class="card-meta-value">2024–2026</span></span>
+            </div>
+            <ul class="tag-list">
+              <li>Image-to-Video</li><li>Spatial Reconstruction</li><li>Editing</li>
+            </ul>
+          </div>
+          <a class="space-feature__link" href="projects/ai-art-story.html" aria-label="View AI Art Story project">View project <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-visual imagine-film-feature__media">
+          <button type="button" class="video-facade"
+            data-embed-src="https://www.youtube-nocookie.com/embed/XBZhbccf_8s?autoplay=1&amp;rel=0"
+            data-embed-title="Flying Into Edward Hopper’s Nighthawks (1942)"
+            data-embed-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            data-embed-referrer="strict-origin-when-cross-origin"
+            aria-label="Play Flying Into Edward Hopper’s Nighthawks (1942)">
+            <img src="https://img.youtube.com/vi/XBZhbccf_8s/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <span class="video-facade-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Yueyi Lulu Wang</span>
+      <div class="footer-links">
+        <a href="mailto:lulu.yueyi.wang@gmail.com">Email</a>
+        <a href="https://github.com/luluwangyy" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=make-nav-1"></script>
+  <script src="js/mouse-trail.js"></script>
+  <script src="js/space-film.js" defer></script>
+</body>
+</html>

@@ -168,7 +168,7 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Floating segmented control (every page's header) — a pill-track
-   "Home / Work / Play / Make / Thoughts / About" switcher. Each item is a real link; which one carries
+   "Home / Make / Imagine / Work / Play / About" switcher. Each item is a real link; which one carries
    .is-active is fixed per page (no client-side tab state, since this is a
    static multi-page site, not an SPA). A white pill (.segmented-control__pill)
    slides beneath whichever item is hovered, tracked in JS (see main.js),
@@ -4866,13 +4866,20 @@ html.nomi-fullscreen-lock body {
   }
 
   .segmented-control__item {
-    padding: 0.45rem 0.55rem;
+    padding: 0.45rem clamp(0.35rem, calc(4vw - 0.45rem), 0.55rem);
     font-size: 0.72rem;
   }
 
   .header-inner {
     padding-inline: 0.75rem;
     justify-content: center;
+  }
+
+  .nav-morph .segmented-control {
+    left: 50%;
+    right: auto;
+    width: max-content;
+    translate: -50% 0;
   }
 
   .hero--statement {

@@ -1,0 +1,190 @@
+/* Imagine keeps the portfolio's minimal collection language while giving
+   generative film and research a distinct violet accent. */
+.collection-hero--imagine .collection-hero__index,
+.collection-hero--imagine h1 {
+  color: #6c4c9c;
+}
+
+.collection-hero--imagine h1 {
+  max-width: 16ch;
+}
+
+.imagine-index .collection-hero > p:last-child {
+  width: min(65vw, 68rem);
+  max-width: none;
+}
+
+.imagine-method,
+.imagine-method-detail {
+  color: #505159;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.imagine-method {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.imagine-method-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.imagine-method-row .imagine-method {
+  margin-bottom: 0;
+}
+
+.imagine-index .imagine-film-feature {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro" "film";
+  grid-template-rows: auto;
+}
+
+.imagine-film-feature .space-feature__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.imagine-film-feature .space-feature__intro h2 {
+  max-width: none;
+}
+
+.imagine-film-feature__details > p {
+  max-width: 62ch;
+  color: var(--feature-muted);
+  line-height: 1.5;
+}
+
+.imagine-film-feature .space-feature__link {
+  margin-top: 0;
+}
+
+.imagine-index .imagine-film-feature__media {
+  grid-area: film;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: #151515;
+}
+
+.imagine-film-feature__media .video-facade-play {
+  position: relative;
+}
+
+.imagine-film-feature__media .video-facade:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+
+@media (max-width: 900px) {
+  .imagine-index .collection-hero > p:last-child {
+    width: 100%;
+  }
+}
+
+.there-there-case {
+  --case-accent: #80536b;
+  --case-highlight-2: #a24c59;
+  --case-wash: #f5edf1;
+}
+
+.ai-art-story-case {
+  --case-accent: #6c4c9c;
+  --case-highlight-2: #aa5c43;
+  --case-wash: #f3eef8;
+}
+
+.generative-disco-case {
+  --case-accent: #356e79;
+  --case-highlight-2: #9a5538;
+  --case-wash: #eef5f5;
+}
+
+.imagine-project-cover {
+  overflow: hidden;
+  background: var(--case-wash);
+}
+
+.imagine-project-cover--contain img {
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  object-fit: contain;
+}
+
+.next-project {
+  padding-block: clamp(3rem, 9vw, 7rem);
+}
+
+.next-project .next-project-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 4rem;
+  color: var(--color-text);
+  transition: transform 480ms cubic-bezier(.2, 1.45, .45, 1);
+}
+
+.next-project-link.is-pulling {
+  transform: translateY(var(--project-pull, 0px));
+  transition: transform 70ms ease-out;
+}
+
+.next-project .next-project-link:focus-visible {
+  outline: 0;
+}
+
+.next-project-link:hover .related-card-title,
+.next-project-link:focus-visible .related-card-title {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.next-project .related-card-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.next-project .next-project-link svg {
+  flex: 0 0 auto;
+  width: clamp(1.5rem, 4vw, 2.75rem);
+  height: auto;
+  transition: transform .25s var(--ease);
+}
+
+.next-project .next-project-link:hover svg {
+  transform: translateY(4px);
+}
+
+.next-project-hint {
+  margin-top: 1.35rem;
+  color: var(--color-text-muted);
+  font-size: .95rem;
+  transition: color .2s var(--ease);
+}
+
+.next-project.is-pulling .next-project-hint {
+  color: var(--color-text);
+}
+
+.next-project.is-pulling .next-project-link svg {
+  transform: translateY(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-project .next-project-link,
+  .next-project .next-project-link svg {
+    transform: none;
+    transition: none;
+  }
+}

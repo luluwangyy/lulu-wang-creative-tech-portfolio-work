@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Dalí NYC · East River</title>
+  <link rel="preconnect" href="https://videos.pexels.com" crossorigin>
+  <style>
+    *{box-sizing:border-box}
+    html,body{height:100%;width:100%;margin:0;overflow:hidden;background:#000;overscroll-behavior:none}
+    body{display:grid;place-items:center;font:14px system-ui,sans-serif}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    #reel{--gutter:44px;--gap:clamp(37px,5.5svh,48px);--art-height:clamp(95px,27svh,248px);position:relative;width:min(1280px,calc(100vw - var(--gutter)),calc((100svh - var(--gap) - 20px)*8/9));display:grid;grid-template-rows:auto var(--gap) auto;user-select:none;-webkit-user-select:none}
+    #drop-zone{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;touch-action:none}
+    #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+    #load{position:absolute;inset:0;background:#000;z-index:2;pointer-events:none}
+    #load[hidden]{display:none}
+    #load[data-failed="true"]{display:grid;place-items:center;pointer-events:auto}
+    #media-retry{font:inherit;color:#e4dfd6;background:transparent;border:1px solid #777;padding:.65rem 1rem;cursor:pointer}
+    .tray{position:relative;width:100%;aspect-ratio:16/9;pointer-events:none}
+    #model-panel{position:absolute;inset:0;visibility:hidden;background:#1d1d1d;opacity:0;pointer-events:none;cursor:grab;touch-action:none;outline:1px solid #eee2;outline-offset:-1px}
+    #model-panel:active{cursor:grabbing}
+    #model-panel:focus-visible{outline-color:#fffb}
+    #model-canvas{display:block;width:100%;height:100%}
+    #reel[data-model="true"] #model-panel{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .96s ease-in-out}
+    #reel[data-model="true"] #painting-frame{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .96s ease-in-out,visibility 0s .96s}
+    #painting-frame{position:absolute;z-index:1;top:max(0px,calc((100% - var(--art-height))/2));left:50%;transform:translateX(-50%);width:calc(var(--art-height)*var(--art-aspect,.596));height:var(--art-height);pointer-events:auto}
+    #elephant-token{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;outline-offset:4px}
+    #elephant-token:active{cursor:grabbing}
+    #elephant-token:focus-visible{outline:1px solid #c7b7a6}
+    #elephant-token img,#painting-cleared{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+    #painting-cleared{visibility:hidden}
+    #painting-frame[data-extracted="true"] #elephant-token img{visibility:hidden}
+    #painting-frame[data-extracted="true"] #painting-cleared{visibility:visible}
+    #artwork-resize{position:absolute;right:-5px;bottom:-5px;width:29px;height:29px;border:0;padding:0;background:transparent;cursor:nwse-resize;touch-action:none;-webkit-tap-highlight-color:transparent}
+    #artwork-resize::after{content:'';position:absolute;right:7px;bottom:7px;width:10px;height:10px;border-bottom:1px solid #fff9;border-right:1px solid #fff9;opacity:0;transition:opacity .16s;filter:drop-shadow(0 1px 1px #000a)}
+    #painting-frame:hover #artwork-resize::after,#painting-frame[data-resizing="true"] #artwork-resize::after,#artwork-resize:focus-visible::after{opacity:1}
+    #artwork-resize:focus-visible{outline:1px solid #efd1a6;outline-offset:2px}
+    #elephant-token:disabled{cursor:default}
+    #reel[data-phase="loading"] .tray{visibility:hidden}
+    #reel[data-phase="picked"] #drop-zone{cursor:copy}
+    #reel[data-phase="ended"] #drop-zone{cursor:pointer}
+    .ghost{position:fixed;left:0;top:0;z-index:4;width:auto;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;will-change:left,top,height,opacity;filter:drop-shadow(0 2px 9px #1d100c60)}
+    .ghost[hidden]{display:none}
+    .map-credit{position:fixed;right:10px;bottom:3px;color:#a8a8a8;font-size:9px;line-height:1;white-space:nowrap}
+    .map-credit:focus-visible{outline:1px solid #eee;outline-offset:2px}
+    .reel-hint,.reel-control__icon{
+      color:#fff;background:rgb(22 22 24 / .85);border:1px solid #ffffff38;
+      box-shadow:0 2px 10px #0004;border-radius:999px;
+      -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    }
+    .reel-hint{
+      position:absolute;left:50%;bottom:clamp(6px,1.5vw,14px);transform:translateX(-50%);
+      width:max-content;max-width:calc(100% - 20px);padding:6px 10px;display:none;
+      align-items:center;gap:6px;color:#f5f5f7;font-size:12px;font-weight:500;line-height:1.3;
+      text-align:center;pointer-events:none;
+    }
+    .reel-drag-guide{display:grid;place-items:center;pointer-events:none}
+    .reel-drag-guide .reel-hint{position:static;transform:none}
+    .reel-hint--idle{padding:4px 10px 4px 5px;gap:7px}
+    .reel-hint__arrow{
+      display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;
+      background:#ffffff1a;font-size:14px;line-height:1;
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .reel-hint--idle{animation:reel-guide-in .32s ease-out both}
+      .reel-hint__arrow span{animation:reel-guide-lift 1.5s .25s ease-in-out 3}
+      @keyframes reel-guide-in{
+        from{transform:translateY(4px);opacity:0}
+        to{transform:translateY(0);opacity:1}
+      }
+      @keyframes reel-guide-lift{
+        0%,76%,100%{transform:translateY(0)}
+        22%{transform:translateY(2px);opacity:.72}
+        47%{transform:translateY(-3px);opacity:1}
+      }
+    }
+    #reel[data-phase="idle"] .reel-hint--idle,
+    #reel[data-phase="picked"] .reel-hint--picked,
+    #reel[data-phase="dragging"] .reel-hint--dragging,
+    #reel[data-model="true"] .reel-hint--model{display:flex}
+    .reel-hint__hover,.reel-hint__zoom,.reel-hint__keys{display:none}
+    @media(hover:hover) and (pointer:fine){
+      .reel-hint__hover{display:inline}
+      .reel-hint__rotate{display:none}
+      #model-panel:hover .reel-hint__hover{display:none}
+      #model-panel:hover :is(.reel-hint__rotate,.reel-hint__zoom){display:inline}
+    }
+    #model-panel:focus-visible :is(.reel-hint__hover,.reel-hint__rotate,.reel-hint__zoom){display:none}
+    #model-panel:focus-visible .reel-hint__keys{display:inline}
+    .reel-control,.project-note__close{
+      display:grid;place-items:center;width:44px;height:44px;padding:0;
+      border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;
+    }
+    .reel-toolbar{position:absolute;z-index:3;top:4px;right:4px;display:flex}
+    .reel-control__icon{display:grid;place-items:center;width:30px;height:30px;font:600 15px/1 system-ui,sans-serif}
+    .reel-control:hover .reel-control__icon,.project-note__close:hover span{background:#49494d}
+    :is(.reel-control,.project-note__close):focus-visible{outline:2px solid #fff;outline-offset:-3px}
+    .reel-speaker{position:relative;width:16px;height:14px}
+    .reel-speaker::before{
+      content:"";position:absolute;inset:1px auto 1px 0;width:9px;background:currentColor;
+      clip-path:polygon(0 32%,33% 32%,100% 0,100% 100%,33% 68%,0 68%);
+    }
+    .reel-speaker__status{position:absolute;inset:0 0 0 auto;width:6px}
+    .reel-speaker__status::before,.reel-speaker__status::after{content:"";position:absolute;left:0}
+    [aria-pressed="false"] .reel-speaker__status::before,
+    [aria-pressed="false"] .reel-speaker__status::after{top:6px;width:6px;height:1.5px;border-radius:2px;background:currentColor}
+    [aria-pressed="false"] .reel-speaker__status::before{transform:rotate(45deg)}
+    [aria-pressed="false"] .reel-speaker__status::after{transform:rotate(-45deg)}
+    [aria-pressed="true"] .reel-speaker__status::before,
+    [aria-pressed="true"] .reel-speaker__status::after{border-right:1.5px solid;border-radius:0 100% 100% 0}
+    [aria-pressed="true"] .reel-speaker__status::before{top:4px;width:2px;height:6px}
+    [aria-pressed="true"] .reel-speaker__status::after{top:1px;width:5px;height:12px}
+    .project-note{
+      width:min(340px,calc(100% - 32px));max-width:none;padding:0;color:#f5f5f7;background:#202023;
+      border:1px solid #ffffff30;border-radius:20px;box-shadow:0 16px 48px #0008;
+    }
+    .project-note::backdrop{background:#0008}
+    .project-note__content{position:relative;padding:22px}
+    .project-note h1{margin:0 40px 8px 0;font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+    .project-note p{margin:0;color:#dedee3;line-height:1.5}
+    .project-note__close{position:absolute;top:9px;right:9px}
+    .project-note__close span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff16;font:400 19px/1 system-ui,sans-serif}
+    @media(max-width:600px){#reel{--gutter:20px;--art-height:clamp(95px,26svh,224px)}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main id="reel" data-phase="loading" aria-label="East River interactive scene">
+    <div id="drop-zone" aria-label="East River scene">
+      <canvas id="c"></canvas>
+      <div id="load" aria-hidden="true"><button id="media-retry" type="button" hidden>Reload the reel</button></div>
+    </div>
+    <div class="reel-drag-guide" aria-hidden="true">
+      <span class="reel-hint reel-hint--idle"><span class="reel-hint__arrow"><span>↑</span></span> Drag the elephant up</span>
+      <span class="reel-hint reel-hint--picked">Choose a spot in the river</span>
+      <span class="reel-hint reel-hint--dragging">Drop it in the river</span>
+    </div>
+    <div class="reel-toolbar">
+      <button class="reel-control" id="reel-sound" type="button" aria-label="Sound" aria-pressed="false" aria-keyshortcuts="M" title="Unmute sound">
+        <span class="reel-control__icon" aria-hidden="true"><span class="reel-speaker"><span class="reel-speaker__status"></span></span></span>
+      </button>
+      <button class="reel-control" id="reel-info" type="button" aria-label="About Dalí NYC" aria-haspopup="dialog" aria-controls="project-note"><span class="reel-control__icon" aria-hidden="true">i</span></button>
+    </div>
+    <div class="tray">
+      <div id="painting-frame" data-extracted="false" data-resizing="false">
+        <button id="elephant-token" type="button" aria-label="Pull the painted elephant into the scene or press Enter to place" aria-pressed="false">
+          <img width="400" height="671" draggable="false" alt="The left elephant in Salvador Dalí's Project for As You Like It, 1948">
+        </button>
+        <img id="painting-cleared" width="400" height="671" draggable="false" alt="" aria-hidden="true">
+        <button id="artwork-resize" type="button" role="slider" aria-label="Artwork size" aria-orientation="vertical" aria-valuemin="90" aria-valuemax="430" aria-valuenow="240"></button>
+      </div>
+      <div id="model-panel" role="group" tabindex="-1" aria-label="Live black-and-white Three.js model. Drag or use the arrow keys to rotate. Scroll or use plus and minus to zoom." aria-hidden="true">
+        <canvas id="model-canvas" aria-hidden="true"></canvas>
+        <span class="reel-hint reel-hint--model" aria-hidden="true">
+          <span class="reel-hint__hover">Hover to explore</span>
+          <span class="reel-hint__rotate">Drag to rotate</span>
+          <span class="reel-hint__zoom">· Scroll to zoom</span>
+          <span class="reel-hint__keys">Arrow keys to rotate · + / − to zoom</span>
+        </span>
+      </div>
+    </div>
+    <p id="reel-status" class="sr" role="status" aria-live="polite"></p>
+  </main>
+  <dialog class="project-note" id="project-note" aria-labelledby="project-note-title" aria-describedby="project-note-description">
+    <div class="project-note__content">
+      <h1 id="project-note-title">Dalí NYC</h1>
+      <p id="project-note-description">Inspired by Salvador Dalí’s 1948 stage design for <em>As You Like It</em>, this piece imagines four of his long-legged elephants crossing New York’s East River at dusk.</p>
+      <form method="dialog">
+        <button class="project-note__close" type="submit" aria-label="Close project info" autofocus><span aria-hidden="true">×</span></button>
+      </form>
+    </div>
+  </dialog>
+  <img id="reel-ghost" class="ghost" alt="" draggable="false" hidden>
+  <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+  <script src="./vendor/three-r160.js?v=d10e8d91be5a"></script>
+  <script src="./data/shot.js?v=6f6d589937cd"></script>
+  <script src="./data/city.js?v=c85ce78955b7"></script>
+  <script src="./src/shadow-cinematic.js?v=5191226ed050"></script>
+  <script src="./src/williamsburg-bridge-proxy.js?v=8afd4315159e"></script>
+  <script src="./src/elephant-river-procession.js?v=5d2ccd38ba06"></script>
+  <script src="./src/river-fpv-shot.js?v=8170a90e0dd2"></script>
+  <script src="./src/river-composite.js?v=f7e7b6e0005d"></script>
+  <script src="./src/river-footage.js?v=a7c1cad6b800"></script>
+  <script src="./src/river-reel-water.js?v=9da50120ac0a"></script>
+  <script src="./src/river-recording-tail-water.js?v=4d4978107479"></script>
+  <script src="./src/river-wake.js?v=6a481229d381"></script>
+  <script src="./src/river-model-city.js?v=64140cc31831"></script>
+  <script src="./src/river-model-bridges.js?v=16f50d6d03d9"></script>
+  <script src="./src/river-recording-orbit.js?v=c84e86459b6e"></script>
+  <script src="./src/river-recording-model-look.js?v=9e3be256d88c"></script>
+  <script src="./src/river-recording-model-panel.js?v=a0a3e2c3bbf3"></script>
+  <script src="./src/river-recording-artwork.js?v=04e24a84408b"></script>
+  <script src="./src/public-sound.js?v=ddb552d88260"></script>
+  <script src="./src/reel.js?v=8e7ec22f147c"></script>
+  <script>
+    const projectNote = document.querySelector('#project-note');
+    document.querySelector('#reel-info').addEventListener('click', () => projectNote.showModal());
+    projectNote.addEventListener('click', (event) => {
+      if (event.target === projectNote) projectNote.close();
+    });
+    projectNote.addEventListener('keydown', (event) => event.stopPropagation());
+    initializeReel();
+  </script>
+</body>
+</html>
