@@ -168,7 +168,7 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Floating segmented control (every page's header) — a pill-track
-   "Home / Make / Imagine / Work / Play / About" switcher. Each item is a real link; which one carries
+   "Home / Imagine / Work / Play / About" switcher. Each item is a real link; which one carries
    .is-active is fixed per page (no client-side tab state, since this is a
    static multi-page site, not an SPA). A white pill (.segmented-control__pill)
    slides beneath whichever item is hovered, tracked in JS (see main.js),
@@ -213,6 +213,11 @@ a:focus-visible, button:focus-visible {
   transition: color 0.25s var(--ease);
 }
 
+/* Keep Make accessible by direct link, outside the floating navigation. */
+.site-header .segmented-control__item[href$="make.html"] {
+  display: none;
+}
+
 .segmented-control__item:hover,
 .segmented-control__item.is-active {
   color: var(--color-text);
@@ -225,7 +230,7 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Collapsed nav (project detail pages): a plain circular icon button at
-   rest, cross-fading in place into the same six-route segmented control
+   rest, cross-fading in place into the same segmented control
    when clicked/tapped open (.is-open, toggled in main.js). */
 .nav-morph {
   position: relative;
